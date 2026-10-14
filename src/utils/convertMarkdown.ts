@@ -12,6 +12,12 @@ function padUnits(count: number): string {
   return '  '.repeat(count);
 }
 
+function indentLevel(level: number): number {
+  // markdown-it の token.level は、通常 ul/ol が偶数、li が奇数。
+  // return Math.ceil(level / 2);
+  return level;
+}
+
 function createMarkdownIt(): MarkdownParser {
   const md = new MarkdownIt({
     html: false,
@@ -22,35 +28,45 @@ function createMarkdownIt(): MarkdownParser {
   md.renderer.rules.paragraph_open = () => '';
   md.renderer.rules.paragraph_close = (tokens, idx) =>
     tokens[idx].hidden ? '' : '\n\n';
-  md.renderer.rules.softbreak = () => '\n';
-  md.renderer.rules.hardbreak = () => '\n';
+  // md.renderer.rules.softbreak = () => '\n';
+  // md.renderer.rules.hardbreak = () => '\n';
   md.renderer.rules.heading_open = (tokens, idx) => `<${tokens[idx].tag}>`;
   md.renderer.rules.heading_close = (tokens, idx) =>
     `</${tokens[idx].tag}>\n\n`;
 
+  // CommonMark / markdown-it では、番号付きリスト (ordered list) の入れ子に
+  // 必要なインデントが箇条書きより深く、浅いインデントだとネストとして
+  // パースされないことがある。
+  // https://talk.commonmark.org/t/nested-ordered-lists-indented-with-2-spaces-are-broken/2064
   md.renderer.rules.bullet_list_open = (tokens, idx) => {
     const level = tokens[idx].level;
     const prefix = level > 0 ? '\n' : '';
-    return `${prefix}${padUnits(Math.floor(level / 2))}<ul>\n`;
+    return `${prefix}${padUnits(indentLevel(level))}<ul>\n`;
   };
   md.renderer.rules.bullet_list_close = (tokens, idx) => {
     const level = tokens[idx].level;
-    const suffix = level > 0 ? '\n' : '\n\n';
-    return `${padUnits(Math.floor(level / 2))}</ul>${suffix}`;
+    const suffix = level > 0 ? '' : '\n\n';
+    return `${padUnits(indentLevel(level))}</ul>${suffix}`;
   };
   md.renderer.rules.ordered_list_open = (tokens, idx) => {
     const level = tokens[idx].level;
     const prefix = level > 0 ? '\n' : '';
-    return `${prefix}${padUnits(Math.floor(level / 2))}<ol>\n`;
+    return `${prefix}${padUnits(indentLevel(level))}<ol>\n`;
   };
   md.renderer.rules.ordered_list_close = (tokens, idx) => {
     const level = tokens[idx].level;
-    const suffix = level > 0 ? '\n' : '\n\n';
-    return `${padUnits(Math.floor(level / 2))}</ol>${suffix}`;
+    const suffix = level > 0 ? '' : '\n\n';
+    return `${padUnits(indentLevel(level))}</ol>${suffix}`;
   };
   md.renderer.rules.list_item_open = (tokens, idx) =>
-    `${padUnits(Math.ceil(tokens[idx].level / 2))}<li>`;
-  md.renderer.rules.list_item_close = () => '</li>\n';
+    `${padUnits(indentLevel(tokens[idx].level))}<li>`;
+  md.renderer.rules.list_item_close = () => {
+    // li の閉じタグは省略する。
+    // どうしても li の閉じタグを省略したくない場合は、
+    // tokens を idx から逆方向にたどって、
+    // <li> より先に </ul> または </ol> が見つかるかどうかを確認すればよい。
+    return '\n';
+  };
 
   return md;
 }
@@ -78,6 +94,8 @@ function extractTitle(
 }
 
 function normalizeBodyHtml(html: string): string {
+  // 最終出力の HTML を整形する。
+  // 必要かどうかは不明。
   return html
     .split('\n')
     .map((line) => line.replace(/[ \t]+$/, ''))
@@ -113,5 +131,5 @@ export function composeWordpressHtml(
   if (bodyHtml === '') {
     return cssPrefix;
   }
-  return `${cssPrefix}\n${bodyHtml}`;
+  return `${cssPrefix}\n\n${bodyHtml}`;
 }
