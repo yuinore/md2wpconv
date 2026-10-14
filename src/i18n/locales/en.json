@@ -1,0 +1,18 @@
+{
+  "app": {
+    "title": "md2wpconv"
+  },
+  "language": {
+    "select": "Language",
+    "japanese": "Japanese",
+    "english": "English"
+  },
+  "editor": {
+    "markdown": "Markdown",
+    "title": "Title (h1)",
+    "html": "WordPress HTML",
+    "cssPrefix": "CSS prefix",
+    "reset": "Reset",
+    "resetConfirm": "Reset CSS prefix to the default value?"
+  }
+}

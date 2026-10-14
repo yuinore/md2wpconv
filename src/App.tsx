@@ -1,5 +1,20 @@
+import { ThemeProvider, createTheme } from '@mui/material/styles';
+import CssBaseline from '@mui/material/CssBaseline';
+import { ConverterPage } from './components/ConverterPage';
+
+const theme = createTheme({
+  palette: {
+    mode: 'light',
+  },
+});
+
 function App() {
-  return <h1>md2wpconv</h1>;
+  return (
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <ConverterPage />
+    </ThemeProvider>
+  );
 }
 
 export default App;
