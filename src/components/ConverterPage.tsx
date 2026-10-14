@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, Button, TextField, Typography } from '@mui/material';
+import { HowToUseButton } from './HowToUseButton';
 import { LanguageSelector } from './LanguageSelector';
 import { INITIAL_CSS } from '../constants/initialCss';
 import { SAMPLE_MARKDOWN } from '../constants/sampleMarkdown';
@@ -81,7 +82,17 @@ export function ConverterPage() {
             {t('app.subtitle')}
           </Typography>
         </Box>
-        <LanguageSelector />
+        <Box
+          sx={{
+            display: 'grid',
+            gridAutoFlow: 'column',
+            alignItems: 'center',
+            gap: 1,
+          }}
+        >
+          <HowToUseButton />
+          <LanguageSelector />
+        </Box>
       </Box>
 
       <Box

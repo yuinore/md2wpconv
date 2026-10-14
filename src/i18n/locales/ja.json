@@ -17,5 +17,12 @@
     "resetConfirm": "CSS prefix を初期値に戻しますか？",
     "insertSample": "サンプルを挿入",
     "insertSampleConfirm": "サンプル Markdown を挿入しますか？現在の入力は上書きされます。"
+  },
+  "howToUse": {
+    "ariaLabel": "使い方",
+    "title": "使い方",
+    "description": "Markdown を WordPress 用の HTML に変換するツールです。\nh2 ～ h6、ul、ol、li、コードブロックなどに対応しています。\nh1 は記事のタイトルとして扱われます。",
+    "orderedListNote": "番号付きリストは正常に変換されない場合があります。",
+    "orderedListUrl": "https://talk.commonmark.org/t/nested-ordered-lists-indented-with-2-spaces-are-broken/2064"
   }
 }
