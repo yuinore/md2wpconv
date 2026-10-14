@@ -13,6 +13,8 @@
     "html": "WordPress HTML",
     "cssPrefix": "CSS prefix",
     "reset": "Reset",
-    "resetConfirm": "Reset CSS prefix to the default value?"
+    "resetConfirm": "Reset CSS prefix to the default value?",
+    "insertSample": "Insert sample",
+    "insertSampleConfirm": "Insert the sample Markdown? The current input will be overwritten."
   }
 }

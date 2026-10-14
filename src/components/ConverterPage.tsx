@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Box, Button, TextField, Typography } from '@mui/material';
 import { LanguageSelector } from './LanguageSelector';
 import { INITIAL_CSS } from '../constants/initialCss';
+import { SAMPLE_MARKDOWN } from '../constants/sampleMarkdown';
 import {
   composeWordpressHtml,
   convertMarkdown,
@@ -46,6 +47,12 @@ export function ConverterPage() {
     }
   };
 
+  const handleInsertSample = () => {
+    if (window.confirm(t('editor.insertSampleConfirm'))) {
+      handleMarkdownChange(SAMPLE_MARKDOWN);
+    }
+  };
+
   return (
     <Box
       sx={{
@@ -83,7 +90,18 @@ export function ConverterPage() {
           gap: 2,
         }}
       >
-        <Box sx={{ display: { xs: 'none', md: 'block' } }} />
+        <Box
+          sx={{
+            display: 'grid',
+            alignContent: 'end',
+            alignSelf: 'end',
+            justifyItems: 'start',
+          }}
+        >
+          <Button variant="outlined" onClick={handleInsertSample}>
+            {t('editor.insertSample')}
+          </Button>
+        </Box>
 
         <Box
           sx={{

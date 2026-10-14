@@ -13,6 +13,8 @@
     "html": "WordPress HTML",
     "cssPrefix": "CSS prefix",
     "reset": "リセット",
-    "resetConfirm": "CSS prefix を初期値に戻しますか？"
+    "resetConfirm": "CSS prefix を初期値に戻しますか？",
+    "insertSample": "サンプルを挿入",
+    "insertSampleConfirm": "サンプル Markdown を挿入しますか？現在の入力は上書きされます。"
   }
 }

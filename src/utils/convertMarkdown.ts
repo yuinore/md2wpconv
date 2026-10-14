@@ -34,6 +34,13 @@ function createMarkdownIt(): MarkdownParser {
   md.renderer.rules.heading_close = (tokens, idx) =>
     `</${tokens[idx].tag}>\n\n`;
 
+  // 言語指定がない場合は javascript にフォールバックする。
+  md.renderer.rules.fence = (tokens, idx) => {
+    const token = tokens[idx];
+    const lang = token.info.trim().split(/\s+/)[0] || 'javascript';
+    return `[code lang="${lang}"]\n${token.content}[/code]\n\n`;
+  };
+
   // CommonMark / markdown-it では、番号付きリスト (ordered list) の入れ子に
   // 必要なインデントが箇条書きより深く、浅いインデントだとネストとして
   // パースされないことがある。
