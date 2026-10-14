@@ -5,6 +5,15 @@ import { ConverterPage } from './components/ConverterPage';
 const theme = createTheme({
   palette: {
     mode: 'light',
+    background: {
+      default: '#F0F4F8',
+    },
+    text: {
+      primary: '#405060',
+    },
+  },
+  typography: {
+    fontFamily: '"Zen Kaku Gothic New", sans-serif',
   },
 });
 

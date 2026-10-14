@@ -1,6 +1,7 @@
 {
   "app": {
-    "title": "md2wpconv"
+    "title": "md2wpconv",
+    "subtitle": "Markdown to WordPress HTML コンバーター"
   },
   "language": {
     "select": "言語",

@@ -73,9 +73,14 @@ export function ConverterPage() {
           gap: 2,
         }}
       >
-        <Typography variant="h5" component="h1">
-          {t('app.title')}
-        </Typography>
+        <Box>
+          <Typography variant="h5" component="h1">
+            {t('app.title')}
+          </Typography>
+          <Typography variant="caption" color="text.secondary">
+            {t('app.subtitle')}
+          </Typography>
+        </Box>
         <LanguageSelector />
       </Box>
 
@@ -122,7 +127,7 @@ export function ConverterPage() {
             slotProps={{
               input: {
                 sx: {
-                  fontFamily: 'ui-monospace, Consolas, monospace',
+                  fontFamily: '"Noto Sans JP", sans-serif',
                   fontSize: '0.875rem',
                 },
               },
@@ -166,7 +171,7 @@ export function ConverterPage() {
               input: {
                 readOnly: true,
                 sx: {
-                  fontFamily: 'ui-monospace, Consolas, monospace',
+                  fontFamily: '"Noto Sans JP", sans-serif',
                   fontSize: '0.875rem',
                 },
               },
@@ -198,7 +203,7 @@ export function ConverterPage() {
           slotProps={{
             input: {
               sx: {
-                fontFamily: 'ui-monospace, Consolas, monospace',
+                fontFamily: '"Noto Sans JP", sans-serif',
                 fontSize: '0.875rem',
               },
             },
