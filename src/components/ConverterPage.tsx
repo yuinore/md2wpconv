@@ -129,6 +129,7 @@ export function ConverterPage() {
                 sx: {
                   fontFamily: '"Noto Sans JP", sans-serif',
                   fontSize: '0.875rem',
+                  backgroundColor: '#F8F8F8',
                 },
               },
             }}
@@ -148,7 +149,12 @@ export function ConverterPage() {
           <TextField
             fullWidth
             value={title}
-            slotProps={{ input: { readOnly: true } }}
+            slotProps={{
+              input: {
+                readOnly: true,
+                sx: { backgroundColor: '#F8F8F8' },
+              },
+            }}
           />
         </Box>
 
@@ -173,6 +179,7 @@ export function ConverterPage() {
                 sx: {
                   fontFamily: '"Noto Sans JP", sans-serif',
                   fontSize: '0.875rem',
+                  backgroundColor: '#F8F8F8',
                 },
               },
             }}
@@ -205,6 +212,7 @@ export function ConverterPage() {
               sx: {
                 fontFamily: '"Noto Sans JP", sans-serif',
                 fontSize: '0.875rem',
+                backgroundColor: '#F8F8F8',
               },
             },
           }}
