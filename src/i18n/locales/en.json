@@ -21,7 +21,7 @@
   "howToUse": {
     "ariaLabel": "How to use",
     "title": "How to use",
-    "description": "A tool that converts Markdown into WordPress-oriented HTML.\nIt supports h2–h6, ul, ol, li, code blocks, and more.\nh1 is treated as the article title.",
+    "description": "A tool that converts Markdown into WordPress-oriented HTML.\nIt supports h2–h6, ul, ol, li, code blocks, and more.\nh1 is treated as the article title.\n\nLine breaks are preserved, and br/p tags are not added. However, consecutive blank lines are collapsed into one.",
     "orderedListNote": "Ordered lists may not convert correctly in some cases.",
     "orderedListUrl": "https://talk.commonmark.org/t/nested-ordered-lists-indented-with-2-spaces-are-broken/2064"
   }

@@ -21,7 +21,7 @@
   "howToUse": {
     "ariaLabel": "使い方",
     "title": "使い方",
-    "description": "Markdown を WordPress 用の HTML に変換するツールです。\nh2 ～ h6、ul、ol、li、コードブロックなどに対応しています。\nh1 は記事のタイトルとして扱われます。",
+    "description": "Markdown を WordPress 用の HTML に変換するツールです。\nh2 ～ h6、ul、ol、li、コードブロックなどに対応しています。\nh1 は記事のタイトルとして扱われます。\n\n改行は維持され、br タグおよび p タグは付与されません。ただし、連続する空行は 1 行にまとめられます。",
     "orderedListNote": "番号付きリストは正常に変換されない場合があります。",
     "orderedListUrl": "https://talk.commonmark.org/t/nested-ordered-lists-indented-with-2-spaces-are-broken/2064"
   }

@@ -17,7 +17,7 @@ export const SAMPLE_MARKDOWN = `# Sample Article
 2. two
 3. three
 
-## Descriptions
+## Decorations
 
 Another line with **bold** and *em*.
 
