@@ -19,11 +19,13 @@ export function ConverterPage() {
   const title = '';
   const bodyHtml = '';
   const wordpressHtml =
-    cssPrefix === ''
-      ? bodyHtml
-      : bodyHtml === ''
-        ? cssPrefix
-        : `${cssPrefix}\n${bodyHtml}`;
+    markdown === ''
+      ? ''
+      : cssPrefix === ''
+        ? bodyHtml
+        : bodyHtml === ''
+          ? cssPrefix
+          : `${cssPrefix}\n${bodyHtml}`;
 
   const handleMarkdownChange = (value: string) => {
     setMarkdown(value);
