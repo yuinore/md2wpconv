@@ -50,10 +50,10 @@ export function ConverterPage() {
     <Box
       sx={{
         display: 'grid',
-        gridTemplateRows: 'auto 1fr auto',
+        gridTemplateRows: 'auto auto auto',
         gap: 2,
-        minHeight: '100vh',
-        p: 2,
+        px: 6,
+        py: 4,
         boxSizing: 'border-box',
       }}
     >
@@ -76,38 +76,38 @@ export function ConverterPage() {
         sx={{
           display: 'grid',
           gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
+          gridTemplateRows: { md: 'auto auto' },
+          gridAutoFlow: { xs: 'row', md: 'column' },
+          alignContent: 'start',
+          alignItems: 'start',
           gap: 2,
-          minHeight: 0,
         }}
       >
+        <Box sx={{ display: { xs: 'none', md: 'block' } }} />
+
         <Box
           sx={{
             display: 'grid',
-            gridTemplateRows: 'auto 1fr',
+            gridTemplateRows: 'auto auto',
+            alignContent: 'start',
             gap: 1,
-            minHeight: 280,
+            width: '100%',
           }}
         >
           <Typography variant="subtitle2">{t('editor.markdown')}</Typography>
           <TextField
             multiline
             fullWidth
+            rows={40}
             value={markdown}
             onChange={(e) => handleMarkdownChange(e.target.value)}
             slotProps={{
               input: {
                 sx: {
-                  height: '100%',
-                  alignItems: 'stretch',
                   fontFamily: 'ui-monospace, Consolas, monospace',
                   fontSize: '0.875rem',
                 },
               },
-            }}
-            sx={{
-              height: '100%',
-              '& .MuiInputBase-root': { height: '100%' },
-              '& textarea': { height: '100% !important', overflow: 'auto' },
             }}
           />
         </Box>
@@ -115,9 +115,10 @@ export function ConverterPage() {
         <Box
           sx={{
             display: 'grid',
-            gridTemplateRows: 'auto auto auto 1fr',
+            gridTemplateRows: 'auto auto',
+            alignContent: 'start',
             gap: 1,
-            minHeight: 280,
+            width: '100%',
           }}
         >
           <Typography variant="subtitle2">{t('editor.title')}</Typography>
@@ -126,26 +127,31 @@ export function ConverterPage() {
             value={title}
             slotProps={{ input: { readOnly: true } }}
           />
+        </Box>
+
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateRows: 'auto auto',
+            alignContent: 'start',
+            gap: 1,
+            width: '100%',
+          }}
+        >
           <Typography variant="subtitle2">{t('editor.html')}</Typography>
           <TextField
             multiline
             fullWidth
+            rows={40}
             value={wordpressHtml}
             slotProps={{
               input: {
                 readOnly: true,
                 sx: {
-                  height: '100%',
-                  alignItems: 'stretch',
                   fontFamily: 'ui-monospace, Consolas, monospace',
                   fontSize: '0.875rem',
                 },
               },
-            }}
-            sx={{
-              height: '100%',
-              '& .MuiInputBase-root': { height: '100%' },
-              '& textarea': { height: '100% !important', overflow: 'auto' },
             }}
           />
         </Box>
