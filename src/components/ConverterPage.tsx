@@ -1,8 +1,12 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, Button, TextField, Typography } from '@mui/material';
 import { LanguageSelector } from './LanguageSelector';
 import { INITIAL_CSS } from '../constants/initialCss';
+import {
+  composeWordpressHtml,
+  convertMarkdown,
+} from '../utils/convertMarkdown';
 import {
   loadCssPrefix,
   loadMarkdown,
@@ -15,17 +19,16 @@ export function ConverterPage() {
   const [markdown, setMarkdown] = useState(() => loadMarkdown(''));
   const [cssPrefix, setCssPrefix] = useState(() => loadCssPrefix(INITIAL_CSS));
 
-  // Conversion is wired in a later step; title/body are placeholders for now.
-  const title = '';
-  const bodyHtml = '';
-  const wordpressHtml =
-    markdown === ''
-      ? ''
-      : cssPrefix === ''
-        ? bodyHtml
-        : bodyHtml === ''
-          ? cssPrefix
-          : `${cssPrefix}\n${bodyHtml}`;
+  const { title, wordpressHtml } = useMemo(() => {
+    if (markdown === '') {
+      return { title: '', wordpressHtml: '' };
+    }
+    const { title: convertedTitle, bodyHtml } = convertMarkdown(markdown);
+    return {
+      title: convertedTitle,
+      wordpressHtml: composeWordpressHtml(cssPrefix, bodyHtml),
+    };
+  }, [markdown, cssPrefix]);
 
   const handleMarkdownChange = (value: string) => {
     setMarkdown(value);

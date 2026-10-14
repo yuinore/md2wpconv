@@ -1,0 +1,117 @@
+import MarkdownIt from 'markdown-it';
+
+export type ConvertResult = {
+  title: string;
+  bodyHtml: string;
+};
+
+type MarkdownParser = InstanceType<typeof MarkdownIt>;
+type MarkdownToken = ReturnType<MarkdownParser['parse']>[number];
+
+function padUnits(count: number): string {
+  return '  '.repeat(count);
+}
+
+function createMarkdownIt(): MarkdownParser {
+  const md = new MarkdownIt({
+    html: false,
+    linkify: false,
+    breaks: false,
+  });
+
+  md.renderer.rules.paragraph_open = () => '';
+  md.renderer.rules.paragraph_close = (tokens, idx) =>
+    tokens[idx].hidden ? '' : '\n\n';
+  md.renderer.rules.softbreak = () => '\n';
+  md.renderer.rules.hardbreak = () => '\n';
+  md.renderer.rules.heading_open = (tokens, idx) => `<${tokens[idx].tag}>`;
+  md.renderer.rules.heading_close = (tokens, idx) =>
+    `</${tokens[idx].tag}>\n\n`;
+
+  md.renderer.rules.bullet_list_open = (tokens, idx) => {
+    const level = tokens[idx].level;
+    const prefix = level > 0 ? '\n' : '';
+    return `${prefix}${padUnits(Math.floor(level / 2))}<ul>\n`;
+  };
+  md.renderer.rules.bullet_list_close = (tokens, idx) => {
+    const level = tokens[idx].level;
+    const suffix = level > 0 ? '\n' : '\n\n';
+    return `${padUnits(Math.floor(level / 2))}</ul>${suffix}`;
+  };
+  md.renderer.rules.ordered_list_open = (tokens, idx) => {
+    const level = tokens[idx].level;
+    const prefix = level > 0 ? '\n' : '';
+    return `${prefix}${padUnits(Math.floor(level / 2))}<ol>\n`;
+  };
+  md.renderer.rules.ordered_list_close = (tokens, idx) => {
+    const level = tokens[idx].level;
+    const suffix = level > 0 ? '\n' : '\n\n';
+    return `${padUnits(Math.floor(level / 2))}</ol>${suffix}`;
+  };
+  md.renderer.rules.list_item_open = (tokens, idx) =>
+    `${padUnits(Math.ceil(tokens[idx].level / 2))}<li>`;
+  md.renderer.rules.list_item_close = () => '</li>\n';
+
+  return md;
+}
+
+function extractTitle(
+  md: MarkdownParser,
+  tokens: MarkdownToken[],
+): { title: string; bodyTokens: MarkdownToken[] } {
+  for (let i = 0; i < tokens.length; i++) {
+    const token = tokens[i];
+    if (token.type === 'heading_open' && token.tag === 'h1') {
+      const inline = tokens[i + 1];
+      const title = md.renderer.renderInlineAsText(
+        inline?.children ?? [],
+        md.options,
+        {},
+      );
+      return {
+        title,
+        bodyTokens: [...tokens.slice(0, i), ...tokens.slice(i + 3)],
+      };
+    }
+  }
+  return { title: '', bodyTokens: tokens };
+}
+
+function normalizeBodyHtml(html: string): string {
+  return html
+    .split('\n')
+    .map((line) => line.replace(/[ \t]+$/, ''))
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .replace(/^\n+/, '')
+    .replace(/\n+$/, '\n');
+}
+
+const md = createMarkdownIt();
+
+export function convertMarkdown(markdown: string): ConvertResult {
+  if (markdown === '') {
+    return { title: '', bodyHtml: '' };
+  }
+
+  const tokens = md.parse(markdown, {});
+  const { title, bodyTokens } = extractTitle(md, tokens);
+  const bodyHtml = normalizeBodyHtml(
+    md.renderer.render(bodyTokens, md.options, {}),
+  );
+
+  return { title, bodyHtml };
+}
+
+export function composeWordpressHtml(
+  cssPrefix: string,
+  bodyHtml: string,
+): string {
+  if (cssPrefix === '') {
+    return bodyHtml;
+  }
+  if (bodyHtml === '') {
+    return cssPrefix;
+  }
+  return `${cssPrefix}\n${bodyHtml}`;
+}
