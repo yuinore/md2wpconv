@@ -26,13 +26,16 @@ function createMarkdownIt(): MarkdownParser {
   });
 
   md.renderer.rules.paragraph_open = () => '';
-  md.renderer.rules.paragraph_close = (tokens, idx) =>
-    tokens[idx].hidden ? '' : '\n\n';
+  md.renderer.rules.paragraph_close = (tokens, idx) => {
+    const level = tokens[idx].level;
+    return tokens[idx].hidden ? '' : level > 0 ? '\n' : '\n\n';
+  };
   // md.renderer.rules.softbreak = () => '\n';
   // md.renderer.rules.hardbreak = () => '\n';
-  md.renderer.rules.heading_open = (tokens, idx) => `<${tokens[idx].tag}>`;
   md.renderer.rules.heading_close = (tokens, idx) =>
     `</${tokens[idx].tag}>\n\n`;
+  md.renderer.rules.blockquote_close = (tokens, idx) =>
+    tokens[idx].level > 0 ? '</blockquote>\n' : '</blockquote>\n\n';
 
   // 言語指定がない場合は javascript にフォールバックする。
   md.renderer.rules.fence = (tokens, idx) => {
