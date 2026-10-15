@@ -1,4 +1,4 @@
-export const SAMPLE_MARKDOWN = `# Sample Article
+export const SAMPLE_MARKDOWN = `# Sample Article Title
 
 サンプル記事です。
 改行は維持されます。
@@ -21,9 +21,14 @@ export const SAMPLE_MARKDOWN = `# Sample Article
 
 Another line with **bold** and *em*.
 
+## Blockquote
+
+> "The secret of getting ahead is getting started."
+> — Mark Twain
+
 ## Code Block
 
-\`\`\`
-const n = 10;
+\`\`\`javascript
+const s = "Hello World!";
 \`\`\`
 `;
