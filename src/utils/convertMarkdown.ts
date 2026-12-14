@@ -33,6 +33,20 @@ function createMarkdownIt(): MarkdownParser {
   };
   // md.renderer.rules.softbreak = () => '\n';
   // md.renderer.rules.hardbreak = () => '\n';
+  // 2 個目以降の h2 の直前に区切り線を入れる。
+  md.renderer.rules.heading_open = (tokens, idx) => {
+    const token = tokens[idx];
+    if (token.tag !== 'h2') {
+      return `<${token.tag}>`;
+    }
+    let h2Count = 0;
+    for (let i = 0; i <= idx; i++) {
+      if (tokens[i].type === 'heading_open' && tokens[i].tag === 'h2') {
+        h2Count += 1;
+      }
+    }
+    return h2Count >= 2 ? '<hr />\n<h2>' : '<h2>';
+  };
   md.renderer.rules.heading_close = (tokens, idx) =>
     `</${tokens[idx].tag}>\n\n`;
   md.renderer.rules.blockquote_close = (tokens, idx) =>
