@@ -36,9 +36,12 @@ const s = "Hello World!";
 
 $$
 \\begin{align}
-a &= 1 \\\\
-b &= 2
+a &= b + c \\\\
+d &= e + f
 \\end{align}
+$$
+
+$$
 \\left\\{ x \\mid x > 0 \\right\\}
 $$
 
