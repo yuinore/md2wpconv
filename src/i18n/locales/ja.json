@@ -13,6 +13,7 @@
     "title": "タイトル (h1)",
     "html": "WordPress HTML",
     "cssPrefix": "CSS prefix",
+    "cssPrefixEnabled": "CSS prefix を出力に含める",
     "reset": "リセット",
     "resetConfirm": "CSS prefix を初期値に戻しますか？",
     "insertSample": "サンプルを挿入",

@@ -13,6 +13,7 @@
     "title": "Title (h1)",
     "html": "WordPress HTML",
     "cssPrefix": "CSS prefix",
+    "cssPrefixEnabled": "Include CSS prefix in output",
     "reset": "Reset",
     "resetConfirm": "Reset CSS prefix to the default value?",
     "insertSample": "Insert sample",

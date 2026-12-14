@@ -1,6 +1,13 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, Button, TextField, Typography } from '@mui/material';
+import {
+  Box,
+  Button,
+  FormControlLabel,
+  Switch,
+  TextField,
+  Typography,
+} from '@mui/material';
 import { HowToUseButton } from './HowToUseButton';
 import { LanguageSelector } from './LanguageSelector';
 import { INITIAL_CSS } from '../constants/initialCss';
@@ -11,8 +18,10 @@ import {
 } from '../utils/convertMarkdown';
 import {
   loadCssPrefix,
+  loadCssPrefixEnabled,
   loadMarkdown,
   saveCssPrefix,
+  saveCssPrefixEnabled,
   saveMarkdown,
 } from '../utils/storage';
 
@@ -20,6 +29,9 @@ export function ConverterPage() {
   const { t } = useTranslation();
   const [markdown, setMarkdown] = useState(() => loadMarkdown(''));
   const [cssPrefix, setCssPrefix] = useState(() => loadCssPrefix(INITIAL_CSS));
+  const [cssPrefixEnabled, setCssPrefixEnabled] = useState(() =>
+    loadCssPrefixEnabled(false),
+  );
 
   const { title, wordpressHtml } = useMemo(() => {
     if (markdown === '') {
@@ -28,9 +40,12 @@ export function ConverterPage() {
     const { title: convertedTitle, bodyHtml } = convertMarkdown(markdown);
     return {
       title: convertedTitle,
-      wordpressHtml: composeWordpressHtml(cssPrefix, bodyHtml),
+      wordpressHtml: composeWordpressHtml(
+        cssPrefixEnabled ? cssPrefix : '',
+        bodyHtml,
+      ),
     };
-  }, [markdown, cssPrefix]);
+  }, [markdown, cssPrefix, cssPrefixEnabled]);
 
   const handleMarkdownChange = (value: string) => {
     setMarkdown(value);
@@ -40,6 +55,11 @@ export function ConverterPage() {
   const handleCssPrefixChange = (value: string) => {
     setCssPrefix(value);
     saveCssPrefix(value);
+  };
+
+  const handleCssPrefixEnabledChange = (enabled: boolean) => {
+    setCssPrefixEnabled(enabled);
+    saveCssPrefixEnabled(enabled);
   };
 
   const handleResetCssPrefix = () => {
@@ -203,7 +223,7 @@ export function ConverterPage() {
         sx={{
           display: 'grid',
           gridTemplateColumns: '1fr auto',
-          gridTemplateRows: 'auto 1fr',
+          gridTemplateRows: 'auto auto 1fr',
           gap: 1,
           alignItems: 'start',
         }}
@@ -211,6 +231,16 @@ export function ConverterPage() {
         <Typography variant="subtitle2" sx={{ gridColumn: '1 / -1' }}>
           {t('editor.cssPrefix')}
         </Typography>
+        <FormControlLabel
+          sx={{ gridColumn: '1 / -1', ml: 0 }}
+          control={
+            <Switch
+              checked={cssPrefixEnabled}
+              onChange={(e) => handleCssPrefixEnabledChange(e.target.checked)}
+            />
+          }
+          label={t('editor.cssPrefixEnabled')}
+        />
         <TextField
           multiline
           fullWidth
@@ -218,6 +248,7 @@ export function ConverterPage() {
           maxRows={12}
           value={cssPrefix}
           onChange={(e) => handleCssPrefixChange(e.target.value)}
+          disabled={!cssPrefixEnabled}
           slotProps={{
             input: {
               sx: {
@@ -228,7 +259,11 @@ export function ConverterPage() {
             },
           }}
         />
-        <Button variant="outlined" onClick={handleResetCssPrefix}>
+        <Button
+          variant="outlined"
+          onClick={handleResetCssPrefix}
+          disabled={!cssPrefixEnabled}
+        >
           {t('editor.reset')}
         </Button>
       </Box>
