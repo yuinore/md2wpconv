@@ -1,4 +1,5 @@
 import MarkdownIt from 'markdown-it';
+import { protectMath } from './protectMath';
 
 export type ConvertResult = {
   title: string;
@@ -122,10 +123,11 @@ export function convertMarkdown(markdown: string): ConvertResult {
     return { title: '', bodyHtml: '' };
   }
 
-  const tokens = md.parse(markdown, {});
+  const protectedMath = protectMath(markdown);
+  const tokens = md.parse(protectedMath.text, {});
   const { title, bodyTokens } = extractTitle(md, tokens);
-  const bodyHtml = normalizeBodyHtml(
-    md.renderer.render(bodyTokens, md.options, {}),
+  const bodyHtml = protectedMath.restore(
+    normalizeBodyHtml(md.renderer.render(bodyTokens, md.options, {})),
   );
 
   return { title, bodyHtml };

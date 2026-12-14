@@ -35,6 +35,14 @@ const s = "Hello World!";
 ## MathJax
 
 $$
-MathJax formula (kept as-is)
+\\begin{align}
+a &= 1 \\\\
+b &= 2
+\\end{align}
+\\left\\{ x \\mid x > 0 \\right\\}
 $$
+
+\\[
+E = mc^2
+\\]
 `;
