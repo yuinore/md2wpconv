@@ -4,6 +4,7 @@ import {
   Box,
   Button,
   FormControlLabel,
+  Link,
   Switch,
   TextField,
   Typography,
@@ -78,7 +79,7 @@ export function ConverterPage() {
     <Box
       sx={{
         display: 'grid',
-        gridTemplateRows: 'auto auto auto',
+        gridTemplateRows: 'auto auto auto auto',
         gap: 2,
         px: 6,
         py: 4,
@@ -266,6 +267,29 @@ export function ConverterPage() {
         >
           {t('editor.reset')}
         </Button>
+      </Box>
+
+      <Box
+        component="footer"
+        sx={{
+          mt: 2,
+          pt: 3,
+          borderTop: '1px solid',
+          borderColor: 'divider',
+          textAlign: 'center',
+        }}
+      >
+        <Typography variant="body2" color="text.secondary">
+          Directed & Built by yuinore / See GitHub →{' '}
+          <Link
+            href="https://github.com/yuinore/md2wpconv"
+            target="_blank"
+            rel="noopener noreferrer"
+            sx={{ textDecoration: 'none' }}
+          >
+            https://github.com/yuinore/md2wpconv
+          </Link>
+        </Typography>
       </Box>
     </Box>
   );
