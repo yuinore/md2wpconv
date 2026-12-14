@@ -31,4 +31,10 @@ Another line with **bold** and *em*.
 \`\`\`javascript
 const s = "Hello World!";
 \`\`\`
+
+## MathJax
+
+$$
+MathJax formula (kept as-is)
+$$
 `;
