@@ -1,7 +1,19 @@
+export type ProtectMathOptions = {
+  inlineDollar?: boolean;
+};
+
 export type ProtectedMath = {
   text: string;
   restore: (output: string) => string;
 };
+
+function isWhitespace(char: string | undefined): boolean {
+  return char === ' ' || char === '\t' || char === '\n' || char === '\r';
+}
+
+function isEscapedDollar(source: string, index: number): boolean {
+  return index > 0 && source[index - 1] === '\\';
+}
 
 const NONCE_ATTEMPTS = 8;
 
@@ -142,11 +154,55 @@ function matchLatexDelimiters(
   return { end, content: source.slice(index, end) };
 }
 
-function matchMathAt(source: string, index: number): MathMatch | null {
+/** Opt-in inline `$...$` with heuristics to reduce currency-like false positives. */
+function matchInlineDollar(source: string, index: number): MathMatch | null {
+  if (source[index] !== '$' || source[index + 1] === '$') {
+    return null;
+  }
+  if (isEscapedDollar(source, index)) {
+    return null;
+  }
+
+  const contentStart = index + 1;
+  if (isWhitespace(source[contentStart])) {
+    return null;
+  }
+
+  for (let i = contentStart; i < source.length; i++) {
+    const char = source[i];
+    if (char === '\n' || char === '\r') {
+      return null;
+    }
+    if (char !== '$') {
+      continue;
+    }
+    if (source[i + 1] === '$') {
+      // Part of `$$` — not a valid inline close.
+      return null;
+    }
+    if (isEscapedDollar(source, i)) {
+      continue;
+    }
+    if (i === contentStart || isWhitespace(source[i - 1])) {
+      return null;
+    }
+    const end = i + 1;
+    return { end, content: source.slice(index, end) };
+  }
+
+  return null;
+}
+
+function matchMathAt(
+  source: string,
+  index: number,
+  inlineDollar: boolean,
+): MathMatch | null {
   return (
     matchDollarDollar(source, index) ??
     matchLatexDelimiters(source, index, '\\[', '\\]') ??
-    matchLatexDelimiters(source, index, '\\(', '\\)')
+    matchLatexDelimiters(source, index, '\\(', '\\)') ??
+    (inlineDollar ? matchInlineDollar(source, index) : null)
   );
 }
 
@@ -168,8 +224,13 @@ function restoreMath(
 /**
  * Replace MathJax regions with placeholders so markdown-it will not escape them.
  * Code fences are left untouched (math inside fences is not protected as math).
+ * Inline `$...$` is protected only when `options.inlineDollar` is true.
  */
-export function protectMath(markdown: string): ProtectedMath {
+export function protectMath(
+  markdown: string,
+  options?: ProtectMathOptions,
+): ProtectedMath {
+  const inlineDollar = options?.inlineDollar === true;
   const nonce = createUniqueNonce(markdown);
   const segments: string[] = [];
   let text = '';
@@ -184,7 +245,7 @@ export function protectMath(markdown: string): ProtectedMath {
       continue;
     }
 
-    const math = matchMathAt(markdown, i);
+    const math = matchMathAt(markdown, i, inlineDollar);
     if (math) {
       text += makePlaceholder(nonce, segments.length);
       segments.push(math.content);

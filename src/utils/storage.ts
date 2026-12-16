@@ -1,6 +1,7 @@
 const MARKDOWN_KEY = 'md2wpconv.markdown';
 const CSS_PREFIX_KEY = 'md2wpconv.cssPrefix';
 const CSS_PREFIX_ENABLED_KEY = 'md2wpconv.cssPrefixEnabled';
+const INLINE_DOLLAR_MATH_KEY = 'md2wpconv.inlineDollarMath';
 
 export function loadMarkdown(defaultValue: string): string {
   const value = localStorage.getItem(MARKDOWN_KEY);
@@ -30,4 +31,16 @@ export function loadCssPrefixEnabled(defaultValue = false): boolean {
 
 export function saveCssPrefixEnabled(value: boolean): void {
   localStorage.setItem(CSS_PREFIX_ENABLED_KEY, String(value));
+}
+
+export function loadInlineDollarMath(defaultValue = false): boolean {
+  const value = localStorage.getItem(INLINE_DOLLAR_MATH_KEY);
+  if (value === null) {
+    return defaultValue;
+  }
+  return value === 'true';
+}
+
+export function saveInlineDollarMath(value: boolean): void {
+  localStorage.setItem(INLINE_DOLLAR_MATH_KEY, String(value));
 }

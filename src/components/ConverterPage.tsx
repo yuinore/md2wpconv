@@ -20,9 +20,11 @@ import {
 import {
   loadCssPrefix,
   loadCssPrefixEnabled,
+  loadInlineDollarMath,
   loadMarkdown,
   saveCssPrefix,
   saveCssPrefixEnabled,
+  saveInlineDollarMath,
   saveMarkdown,
 } from '../utils/storage';
 
@@ -33,12 +35,17 @@ export function ConverterPage() {
   const [cssPrefixEnabled, setCssPrefixEnabled] = useState(() =>
     loadCssPrefixEnabled(false),
   );
+  const [inlineDollarMath, setInlineDollarMath] = useState(() =>
+    loadInlineDollarMath(false),
+  );
 
   const { title, wordpressHtml } = useMemo(() => {
     if (markdown === '') {
       return { title: '', wordpressHtml: '' };
     }
-    const { title: convertedTitle, bodyHtml } = convertMarkdown(markdown);
+    const { title: convertedTitle, bodyHtml } = convertMarkdown(markdown, {
+      inlineDollarMath,
+    });
     return {
       title: convertedTitle,
       wordpressHtml: composeWordpressHtml(
@@ -46,7 +53,7 @@ export function ConverterPage() {
         bodyHtml,
       ),
     };
-  }, [markdown, cssPrefix, cssPrefixEnabled]);
+  }, [markdown, cssPrefix, cssPrefixEnabled, inlineDollarMath]);
 
   const handleMarkdownChange = (value: string) => {
     setMarkdown(value);
@@ -61,6 +68,11 @@ export function ConverterPage() {
   const handleCssPrefixEnabledChange = (enabled: boolean) => {
     setCssPrefixEnabled(enabled);
     saveCssPrefixEnabled(enabled);
+  };
+
+  const handleInlineDollarMathChange = (enabled: boolean) => {
+    setInlineDollarMath(enabled);
+    saveInlineDollarMath(enabled);
   };
 
   const handleResetCssPrefix = () => {
@@ -224,11 +236,21 @@ export function ConverterPage() {
         sx={{
           display: 'grid',
           gridTemplateColumns: '1fr auto',
-          gridTemplateRows: 'auto auto 1fr',
+          gridTemplateRows: 'auto auto auto 1fr',
           gap: 1,
           alignItems: 'start',
         }}
       >
+        <FormControlLabel
+          sx={{ gridColumn: '1 / -1', ml: 0 }}
+          control={
+            <Switch
+              checked={inlineDollarMath}
+              onChange={(e) => handleInlineDollarMathChange(e.target.checked)}
+            />
+          }
+          label={t('editor.inlineDollarMath')}
+        />
         <Typography variant="subtitle2" sx={{ gridColumn: '1 / -1' }}>
           {t('editor.cssPrefix')}
         </Typography>

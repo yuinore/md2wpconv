@@ -6,6 +6,10 @@ export type ConvertResult = {
   bodyHtml: string;
 };
 
+export type ConvertOptions = {
+  inlineDollarMath?: boolean;
+};
+
 type MarkdownParser = InstanceType<typeof MarkdownIt>;
 type MarkdownToken = ReturnType<MarkdownParser['parse']>[number];
 
@@ -132,12 +136,17 @@ function normalizeBodyHtml(html: string): string {
 
 const md = createMarkdownIt();
 
-export function convertMarkdown(markdown: string): ConvertResult {
+export function convertMarkdown(
+  markdown: string,
+  options?: ConvertOptions,
+): ConvertResult {
   if (markdown === '') {
     return { title: '', bodyHtml: '' };
   }
 
-  const protectedMath = protectMath(markdown);
+  const protectedMath = protectMath(markdown, {
+    inlineDollar: options?.inlineDollarMath === true,
+  });
   const tokens = md.parse(protectedMath.text, {});
   const { title, bodyTokens } = extractTitle(md, tokens);
   const bodyHtml = protectedMath.restore(
