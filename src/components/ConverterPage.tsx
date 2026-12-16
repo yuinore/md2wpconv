@@ -22,10 +22,12 @@ import {
   loadCssPrefixEnabled,
   loadInlineDollarMath,
   loadMarkdown,
+  loadTableBlackborder,
   saveCssPrefix,
   saveCssPrefixEnabled,
   saveInlineDollarMath,
   saveMarkdown,
+  saveTableBlackborder,
 } from '../utils/storage';
 
 export function ConverterPage() {
@@ -38,6 +40,9 @@ export function ConverterPage() {
   const [inlineDollarMath, setInlineDollarMath] = useState(() =>
     loadInlineDollarMath(false),
   );
+  const [tableBlackborder, setTableBlackborder] = useState(() =>
+    loadTableBlackborder(false),
+  );
 
   const { title, wordpressHtml } = useMemo(() => {
     if (markdown === '') {
@@ -45,6 +50,7 @@ export function ConverterPage() {
     }
     const { title: convertedTitle, bodyHtml } = convertMarkdown(markdown, {
       inlineDollarMath,
+      tableBlackborder,
     });
     return {
       title: convertedTitle,
@@ -53,7 +59,7 @@ export function ConverterPage() {
         bodyHtml,
       ),
     };
-  }, [markdown, cssPrefix, cssPrefixEnabled, inlineDollarMath]);
+  }, [markdown, cssPrefix, cssPrefixEnabled, inlineDollarMath, tableBlackborder]);
 
   const handleMarkdownChange = (value: string) => {
     setMarkdown(value);
@@ -73,6 +79,11 @@ export function ConverterPage() {
   const handleInlineDollarMathChange = (enabled: boolean) => {
     setInlineDollarMath(enabled);
     saveInlineDollarMath(enabled);
+  };
+
+  const handleTableBlackborderChange = (enabled: boolean) => {
+    setTableBlackborder(enabled);
+    saveTableBlackborder(enabled);
   };
 
   const handleResetCssPrefix = () => {
@@ -236,7 +247,7 @@ export function ConverterPage() {
         sx={{
           display: 'grid',
           gridTemplateColumns: '1fr auto',
-          gridTemplateRows: 'auto auto auto 1fr',
+          gridTemplateRows: 'auto auto auto auto 1fr',
           gap: 1,
           alignItems: 'start',
         }}
@@ -250,6 +261,16 @@ export function ConverterPage() {
             />
           }
           label={t('editor.inlineDollarMath')}
+        />
+        <FormControlLabel
+          sx={{ gridColumn: '1 / -1', ml: 0 }}
+          control={
+            <Switch
+              checked={tableBlackborder}
+              onChange={(e) => handleTableBlackborderChange(e.target.checked)}
+            />
+          }
+          label={t('editor.tableBlackborder')}
         />
         <Typography variant="subtitle2" sx={{ gridColumn: '1 / -1' }}>
           {t('editor.cssPrefix')}

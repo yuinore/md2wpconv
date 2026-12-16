@@ -18,12 +18,13 @@
     "resetConfirm": "Reset CSS prefix to the default value?",
     "insertSample": "Insert sample",
     "insertSampleConfirm": "Insert the sample Markdown? The current input will be overwritten.",
-    "inlineDollarMath": "Keep inline math $...$"
+    "inlineDollarMath": "Keep inline math $...$",
+    "tableBlackborder": "Add blackborder class to tables"
   },
   "howToUse": {
     "ariaLabel": "How to use",
     "title": "How to use",
-    "description": "A tool that converts Markdown into WordPress-oriented HTML.\nIt supports h2–h6, ul, ol, li, code blocks, and more.\nCode blocks are converted to SyntaxHighlighter Evolved syntax.\nh1 is treated as the article title.\nMathJax formulas ($$…$$, \\[…\\], \\(…\\)) are kept as-is (not inside code fences).\nInline math $...$ is kept only when opted in via the switch, to avoid false matches.\n\nLine breaks are preserved, and br/p tags are not added. However, consecutive blank lines are collapsed into one.",
+    "description": "A tool that converts Markdown into WordPress-oriented HTML.\nIt supports h2–h6, ul, ol, li, code blocks, and more.\nCode blocks are converted to SyntaxHighlighter Evolved syntax.\nh1 is treated as the article title.\nMathJax formulas ($$…$$, \\[…\\], \\(…\\)) are kept as-is (not inside code fences).\nInline math $...$ is kept only when opted in via the switch, to avoid false matches.\nAdding the blackborder class to tables is also opt-in via the switch (for table.blackborder in the CSS prefix).\n\nLine breaks are preserved, and br/p tags are not added. However, consecutive blank lines are collapsed into one.",
     "orderedListNote": "Ordered lists may not convert correctly in some cases.",
     "orderedListUrl": "https://talk.commonmark.org/t/nested-ordered-lists-indented-with-2-spaces-are-broken/2064"
   }

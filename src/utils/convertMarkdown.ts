@@ -8,6 +8,7 @@ export type ConvertResult = {
 
 export type ConvertOptions = {
   inlineDollarMath?: boolean;
+  tableBlackborder?: boolean;
 };
 
 type MarkdownParser = InstanceType<typeof MarkdownIt>;
@@ -149,9 +150,12 @@ export function convertMarkdown(
   });
   const tokens = md.parse(protectedMath.text, {});
   const { title, bodyTokens } = extractTitle(md, tokens);
-  const bodyHtml = protectedMath.restore(
+  let bodyHtml = protectedMath.restore(
     normalizeBodyHtml(md.renderer.render(bodyTokens, md.options, {})),
   );
+  if (options?.tableBlackborder === true) {
+    bodyHtml = bodyHtml.replaceAll('<table>', '<table class="blackborder">');
+  }
 
   return { title, bodyHtml };
 }

@@ -2,6 +2,7 @@ const MARKDOWN_KEY = 'md2wpconv.markdown';
 const CSS_PREFIX_KEY = 'md2wpconv.cssPrefix';
 const CSS_PREFIX_ENABLED_KEY = 'md2wpconv.cssPrefixEnabled';
 const INLINE_DOLLAR_MATH_KEY = 'md2wpconv.inlineDollarMath';
+const TABLE_BLACKBORDER_KEY = 'md2wpconv.tableBlackborder';
 
 export function loadMarkdown(defaultValue: string): string {
   const value = localStorage.getItem(MARKDOWN_KEY);
@@ -43,4 +44,16 @@ export function loadInlineDollarMath(defaultValue = false): boolean {
 
 export function saveInlineDollarMath(value: boolean): void {
   localStorage.setItem(INLINE_DOLLAR_MATH_KEY, String(value));
+}
+
+export function loadTableBlackborder(defaultValue = false): boolean {
+  const value = localStorage.getItem(TABLE_BLACKBORDER_KEY);
+  if (value === null) {
+    return defaultValue;
+  }
+  return value === 'true';
+}
+
+export function saveTableBlackborder(value: boolean): void {
+  localStorage.setItem(TABLE_BLACKBORDER_KEY, String(value));
 }
