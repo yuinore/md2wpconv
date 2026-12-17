@@ -47,6 +47,7 @@ export async function renderMarkdownPreview(
     })
     .use(remarkRehype)
     .use(rehypeSanitize, previewSchema)
+    .use(rehypePreviewLinkTargets)
     .use(rehypeMathjax, {
       tex: {
         packages: PREVIEW_TEX_PACKAGES,
@@ -56,4 +57,32 @@ export async function renderMarkdownPreview(
     .process(markdown);
 
   return String(file);
+}
+
+type PreviewHastNode = {
+  type?: string;
+  tagName?: string;
+  properties?: Record<string, unknown>;
+  children?: PreviewHastNode[];
+};
+
+function rehypePreviewLinkTargets() {
+  return (tree: PreviewHastNode) => {
+    addPreviewLinkTargets(tree);
+  };
+}
+
+function addPreviewLinkTargets(node: PreviewHastNode): void {
+  if (
+    node.type === 'element' &&
+    node.tagName === 'a' &&
+    node.properties?.href !== undefined
+  ) {
+    node.properties.target = '_blank';
+    node.properties.rel = ['noopener', 'noreferrer'];
+  }
+
+  for (const child of node.children ?? []) {
+    addPreviewLinkTargets(child);
+  }
 }

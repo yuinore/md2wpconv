@@ -1,4 +1,4 @@
-export const PREVIEW_SANDBOX = '';
+export const PREVIEW_SANDBOX = 'allow-popups allow-popups-to-escape-sandbox';
 
 export const PREVIEW_CDN_ORIGIN = 'https://cdn.jsdelivr.net';
 
