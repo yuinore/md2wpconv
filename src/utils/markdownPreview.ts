@@ -1,6 +1,7 @@
 import { AllPackages } from 'mathjax-full/js/input/tex/AllPackages.js';
 import rehypeMathjax from 'rehype-mathjax';
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
+import type { Options as SanitizeSchema } from 'rehype-sanitize';
 import rehypeStringify from 'rehype-stringify';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
@@ -12,7 +13,7 @@ export type MarkdownPreviewOptions = {
   inlineDollarMath?: boolean;
 };
 
-const previewSchema = {
+const previewSchema: SanitizeSchema = {
   ...defaultSchema,
   attributes: {
     ...defaultSchema.attributes,
