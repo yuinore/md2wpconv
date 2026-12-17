@@ -18,6 +18,10 @@
     "resetConfirm": "CSS prefix を初期値に戻しますか？",
     "insertSample": "サンプルを挿入",
     "insertSampleConfirm": "サンプル Markdown を挿入しますか？ 現在の入力は上書きされます。",
+    "outputView": "表示モード",
+    "showHtml": "HTML を表示",
+    "showPreview": "プレビューを表示",
+    "showMathOnly": "数式のみを表示",
     "inlineDollarMath": "インライン数式 $...$ を残す",
     "tableBlackborder": "table に blackborder クラスを付与する"
   },

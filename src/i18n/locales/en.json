@@ -18,6 +18,10 @@
     "resetConfirm": "Reset CSS prefix to the default value?",
     "insertSample": "Insert sample",
     "insertSampleConfirm": "Insert the sample Markdown? The current input will be overwritten.",
+    "outputView": "Display mode",
+    "showHtml": "Show HTML",
+    "showPreview": "Show preview",
+    "showMathOnly": "Show math only",
     "inlineDollarMath": "Keep inline math $...$",
     "tableBlackborder": "Add blackborder class to tables"
   },

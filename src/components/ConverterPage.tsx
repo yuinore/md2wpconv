@@ -11,6 +11,7 @@ import {
 } from '@mui/material';
 import { HowToUseButton } from './HowToUseButton';
 import { LanguageSelector } from './LanguageSelector';
+import { OutputViewToggle } from './OutputViewToggle';
 import { INITIAL_CSS } from '../constants/initialCss';
 import { SAMPLE_MARKDOWN } from '../constants/sampleMarkdown';
 import {
@@ -152,15 +153,16 @@ export function ConverterPage() {
       >
         <Box
           sx={{
-            display: 'grid',
-            alignContent: 'end',
+            display: 'flex',
+            alignItems: 'stretch',
             alignSelf: 'end',
-            justifyItems: 'start',
+            gap: 1,
           }}
         >
           <Button variant="outlined" onClick={handleInsertSample}>
             {t('editor.insertSample')}
           </Button>
+          <OutputViewToggle />
         </Box>
 
         <Box
