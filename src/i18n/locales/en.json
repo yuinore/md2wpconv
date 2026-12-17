@@ -16,6 +16,7 @@
     "cssPrefixEnabled": "Include CSS prefix in output",
     "reset": "Reset",
     "resetConfirm": "Reset CSS prefix to the default value?",
+    "cssPrefixUpdateAvailable": "A new version is available. Reset to load it.",
     "insertSample": "Insert sample",
     "insertSampleConfirm": "Insert the sample Markdown? The current input will be overwritten.",
     "outputView": "Display mode",

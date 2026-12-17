@@ -1,3 +1,5 @@
+export const INITIAL_CSS_VERSION = '2.0.0';
+
 export const INITIAL_CSS = `<style>
 img{ box-shadow: 0px 0px 10px #22000040; }
 img.mfp-img { box-shadow: unset; }
@@ -50,4 +52,12 @@ code.keycap {
 }
 th { text-transform: unset !important; }
 .overdots { text-emphasis: filled; -webkit-text-emphasis: filled; }
+/* for MathJax v3 / v4 */
+mjx-container[jax="CHTML"][display="true"],
+mjx-container[jax="SVG"][display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 0.5em 0;
+}
 </style>`;

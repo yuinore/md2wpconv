@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  Alert,
   Box,
   Button,
   FormControlLabel,
@@ -15,7 +16,7 @@ import { LanguageSelector } from './LanguageSelector';
 import { MarkdownPreviewView } from './MarkdownPreviewView';
 import { MathOnlyView } from './MathOnlyView';
 import { OutputViewToggle, type OutputView } from './OutputViewToggle';
-import { INITIAL_CSS } from '../constants/initialCss';
+import { INITIAL_CSS, INITIAL_CSS_VERSION } from '../constants/initialCss';
 import { SAMPLE_MARKDOWN } from '../constants/sampleMarkdown';
 import {
   composeWordpressHtml,
@@ -27,8 +28,10 @@ import {
   loadInlineDollarMath,
   loadMarkdown,
   loadTableBlackborder,
+  prepareCssPrefixVersion,
   saveCssPrefix,
   saveCssPrefixEnabled,
+  saveCssPrefixVersion,
   saveInlineDollarMath,
   saveMarkdown,
   saveTableBlackborder,
@@ -40,6 +43,9 @@ export function ConverterPage() {
   const [cssPrefix, setCssPrefix] = useState(() => loadCssPrefix(INITIAL_CSS));
   const [cssPrefixEnabled, setCssPrefixEnabled] = useState(() =>
     loadCssPrefixEnabled(false),
+  );
+  const [cssPrefixUpdateAvailable, setCssPrefixUpdateAvailable] = useState(() =>
+    prepareCssPrefixVersion(INITIAL_CSS_VERSION),
   );
   const [inlineDollarMath, setInlineDollarMath] = useState(() =>
     loadInlineDollarMath(false),
@@ -100,6 +106,8 @@ export function ConverterPage() {
   const handleResetCssPrefix = () => {
     if (window.confirm(t('editor.resetConfirm'))) {
       handleCssPrefixChange(INITIAL_CSS);
+      saveCssPrefixVersion(INITIAL_CSS_VERSION);
+      setCssPrefixUpdateAvailable(false);
     }
   };
 
@@ -283,9 +291,28 @@ export function ConverterPage() {
           }
           label={t('editor.tableBlackborder')}
         />
-        <Typography variant="subtitle2" sx={{ gridColumn: '1 / -1' }}>
-          {t('editor.cssPrefix')}
-        </Typography>
+        <Box sx={{ gridColumn: '1 / -1' }}>
+          <Typography variant="subtitle2">{t('editor.cssPrefix')}</Typography>
+          {cssPrefixEnabled && cssPrefixUpdateAvailable ? (
+            <Alert
+              severity="info"
+              icon={false}
+              role="status"
+              sx={{
+                mt: 0.5,
+                py: 0.25,
+                px: 1,
+                fontSize: '0.75rem',
+                lineHeight: 1.5,
+                '& .MuiAlert-message': {
+                  padding: 0,
+                },
+              }}
+            >
+              {t('editor.cssPrefixUpdateAvailable')}
+            </Alert>
+          ) : null}
+        </Box>
         <FormControlLabel
           sx={{ gridColumn: '1 / -1', ml: 0 }}
           control={

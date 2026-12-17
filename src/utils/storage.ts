@@ -1,5 +1,6 @@
 const MARKDOWN_KEY = 'md2wpconv.markdown';
 const CSS_PREFIX_KEY = 'md2wpconv.cssPrefix';
+const CSS_PREFIX_VERSION_KEY = 'md2wpconv.cssPrefixVersion';
 const CSS_PREFIX_ENABLED_KEY = 'md2wpconv.cssPrefixEnabled';
 const INLINE_DOLLAR_MATH_KEY = 'md2wpconv.inlineDollarMath';
 const TABLE_BLACKBORDER_KEY = 'md2wpconv.tableBlackborder';
@@ -20,6 +21,20 @@ export function loadCssPrefix(defaultValue: string): string {
 
 export function saveCssPrefix(value: string): void {
   localStorage.setItem(CSS_PREFIX_KEY, value);
+}
+
+export function saveCssPrefixVersion(version: string): void {
+  localStorage.setItem(CSS_PREFIX_VERSION_KEY, version);
+}
+
+export function prepareCssPrefixVersion(currentVersion: string): boolean {
+  const storedPrefix = localStorage.getItem(CSS_PREFIX_KEY);
+  if (storedPrefix === null) {
+    saveCssPrefixVersion(currentVersion);
+    return false;
+  }
+  const storedVersion = localStorage.getItem(CSS_PREFIX_VERSION_KEY);
+  return storedVersion === null || storedVersion !== currentVersion;
 }
 
 export function loadCssPrefixEnabled(defaultValue = false): boolean {

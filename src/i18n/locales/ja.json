@@ -16,6 +16,7 @@
     "cssPrefixEnabled": "CSS prefix を出力に含める",
     "reset": "リセット",
     "resetConfirm": "CSS prefix を初期値に戻しますか？",
+    "cssPrefixUpdateAvailable": "新しいバージョンがあります。リセットで読み込みます。",
     "insertSample": "サンプルを挿入",
     "insertSampleConfirm": "サンプル Markdown を挿入しますか？ 現在の入力は上書きされます。",
     "outputView": "表示モード",
