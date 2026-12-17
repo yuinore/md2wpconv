@@ -1,22 +1,26 @@
-import { useState, type MouseEvent } from 'react';
+import type { MouseEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import CodeIcon from '@mui/icons-material/Code';
 import FunctionsIcon from '@mui/icons-material/Functions';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import { ToggleButton, ToggleButtonGroup, Tooltip } from '@mui/material';
 
-type OutputView = 'html' | 'preview' | 'math';
+export type OutputView = 'html' | 'preview' | 'math';
 
-export function OutputViewToggle() {
+type OutputViewToggleProps = {
+  value: OutputView;
+  onChange: (view: OutputView) => void;
+};
+
+export function OutputViewToggle({ value, onChange }: OutputViewToggleProps) {
   const { t } = useTranslation();
-  const [view, setView] = useState<OutputView>('html');
 
   const handleChange = (
     _event: MouseEvent<HTMLElement>,
     nextView: OutputView | null,
   ) => {
     if (nextView !== null) {
-      setView(nextView);
+      onChange(nextView);
     }
   };
 
@@ -24,7 +28,7 @@ export function OutputViewToggle() {
     <ToggleButtonGroup
       exclusive
       color="primary"
-      value={view}
+      value={value}
       onChange={handleChange}
       aria-label={t('editor.outputView')}
       sx={{

@@ -34,6 +34,8 @@ const s = "Hello World!";
 
 ## MathJax
 
+You can use $\\LaTeX$ to write formulas.
+
 $$
 \\begin{align}
 a &= b + c \\\\
@@ -44,8 +46,4 @@ $$
 $$
 \\left\\{ x \\mid x > 0 \\right\\}
 $$
-
-\\[
-E = mc^2
-\\]
 `;

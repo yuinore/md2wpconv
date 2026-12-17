@@ -10,8 +10,10 @@ import {
   Typography,
 } from '@mui/material';
 import { HowToUseButton } from './HowToUseButton';
+import { HtmlOutputView } from './HtmlOutputView';
 import { LanguageSelector } from './LanguageSelector';
-import { OutputViewToggle } from './OutputViewToggle';
+import { MarkdownPreviewView } from './MarkdownPreviewView';
+import { OutputViewToggle, type OutputView } from './OutputViewToggle';
 import { INITIAL_CSS } from '../constants/initialCss';
 import { SAMPLE_MARKDOWN } from '../constants/sampleMarkdown';
 import {
@@ -44,6 +46,7 @@ export function ConverterPage() {
   const [tableBlackborder, setTableBlackborder] = useState(() =>
     loadTableBlackborder(false),
   );
+  const [outputView, setOutputView] = useState<OutputView>('html');
 
   const { title, wordpressHtml } = useMemo(() => {
     if (markdown === '') {
@@ -60,7 +63,13 @@ export function ConverterPage() {
         bodyHtml,
       ),
     };
-  }, [markdown, cssPrefix, cssPrefixEnabled, inlineDollarMath, tableBlackborder]);
+  }, [
+    markdown,
+    cssPrefix,
+    cssPrefixEnabled,
+    inlineDollarMath,
+    tableBlackborder,
+  ]);
 
   const handleMarkdownChange = (value: string) => {
     setMarkdown(value);
@@ -162,7 +171,7 @@ export function ConverterPage() {
           <Button variant="outlined" onClick={handleInsertSample}>
             {t('editor.insertSample')}
           </Button>
-          <OutputViewToggle />
+          <OutputViewToggle value={outputView} onChange={setOutputView} />
         </Box>
 
         <Box
@@ -225,22 +234,15 @@ export function ConverterPage() {
           }}
         >
           <Typography variant="subtitle2">{t('editor.html')}</Typography>
-          <TextField
-            multiline
-            fullWidth
-            rows={40}
-            value={wordpressHtml}
-            slotProps={{
-              input: {
-                readOnly: true,
-                sx: {
-                  fontFamily: '"Noto Sans JP", sans-serif',
-                  fontSize: '0.875rem',
-                  backgroundColor: '#F8F8F8',
-                },
-              },
-            }}
-          />
+          {outputView === 'preview' ? (
+            <MarkdownPreviewView
+              markdown={markdown}
+              inlineDollarMath={inlineDollarMath}
+              title={t('editor.previewFrameTitle')}
+            />
+          ) : (
+            <HtmlOutputView html={wordpressHtml} />
+          )}
         </Box>
       </Box>
 
