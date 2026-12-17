@@ -38,6 +38,7 @@ export function MathOnlyView({
   inlineDollarMath,
   title,
 }: MathOnlyViewProps) {
+  const { t } = useTranslation();
   const formulas = useMemo(
     () =>
       extractMathFormulas(markdown, {
@@ -48,14 +49,20 @@ export function MathOnlyView({
 
   return (
     <Box aria-label={title} sx={mathOnlyPanelSx}>
-      <style>{mathJaxSvgCss()}</style>
-      {formulas.map((formula, index) => (
-        <MathFormulaBlock
-          key={`${index}-${formula}`}
-          formula={formula}
-          index={index + 1}
-        />
-      ))}
+      {formulas.length === 0 ? (
+        t('editor.noMathFormulas')
+      ) : (
+        <>
+          <style>{mathJaxSvgCss()}</style>
+          {formulas.map((formula, index) => (
+            <MathFormulaBlock
+              key={`${index}-${formula}`}
+              formula={formula}
+              index={index + 1}
+            />
+          ))}
+        </>
+      )}
     </Box>
   );
 }

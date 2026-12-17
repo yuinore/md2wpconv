@@ -242,7 +242,13 @@ export function ConverterPage() {
             width: '100%',
           }}
         >
-          <Typography variant="subtitle2">{t('editor.html')}</Typography>
+          <Typography variant="subtitle2">
+            {outputView === 'preview'
+              ? t('editor.markdownPreview')
+              : outputView === 'math'
+                ? t('editor.formulasPreview')
+                : t('editor.html')}
+          </Typography>
           {outputView === 'preview' ? (
             <MarkdownPreviewView
               markdown={markdown}

@@ -12,6 +12,8 @@
     "markdown": "Markdown",
     "title": "タイトル (h1)",
     "html": "WordPress HTML",
+    "markdownPreview": "Markdown Preview",
+    "formulasPreview": "Formulas Preview",
     "cssPrefix": "CSS prefix",
     "cssPrefixEnabled": "CSS prefix を出力に含める",
     "reset": "リセット",
@@ -26,6 +28,7 @@
     "previewFrameTitle": "Markdown プレビュー",
     "mathFrameTitle": "数式のみ",
     "saveMathPng": "この数式を PNG 形式で保存",
+    "noMathFormulas": "数式はありません。",
     "inlineDollarMath": "インライン数式 $...$ を残す",
     "tableBlackborder": "table に blackborder クラスを付与する"
   },

@@ -12,6 +12,8 @@
     "markdown": "Markdown",
     "title": "Title (h1)",
     "html": "WordPress HTML",
+    "markdownPreview": "Markdown Preview",
+    "formulasPreview": "Formulas Preview",
     "cssPrefix": "CSS prefix",
     "cssPrefixEnabled": "Include CSS prefix in output",
     "reset": "Reset",
@@ -26,6 +28,7 @@
     "previewFrameTitle": "Markdown preview",
     "mathFrameTitle": "Math only",
     "saveMathPng": "Save this formula as PNG",
+    "noMathFormulas": "There are no formulas.",
     "inlineDollarMath": "Keep inline math $...$",
     "tableBlackborder": "Add blackborder class to tables"
   },
