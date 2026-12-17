@@ -25,6 +25,7 @@
     "showMathOnly": "Show math only",
     "previewFrameTitle": "Markdown preview",
     "mathFrameTitle": "Math only",
+    "saveMathPng": "Save this formula as PNG",
     "inlineDollarMath": "Keep inline math $...$",
     "tableBlackborder": "Add blackborder class to tables"
   },

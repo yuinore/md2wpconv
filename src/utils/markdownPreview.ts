@@ -1,3 +1,4 @@
+import { AllPackages } from 'mathjax-full/js/input/tex/AllPackages.js';
 import rehypeMathjax from 'rehype-mathjax';
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import rehypeStringify from 'rehype-stringify';
@@ -19,6 +20,17 @@ const previewSchema = {
   },
 };
 
+const DISABLED_TEX_PACKAGES = new Set([
+  'html',
+  'newcommand',
+  'unicode',
+  'bbox',
+]);
+
+const PREVIEW_TEX_PACKAGES = AllPackages.filter(
+  (name) => !DISABLED_TEX_PACKAGES.has(name),
+);
+
 export async function renderMarkdownPreview(
   markdown: string,
   options?: MarkdownPreviewOptions,
@@ -35,7 +47,11 @@ export async function renderMarkdownPreview(
     })
     .use(remarkRehype)
     .use(rehypeSanitize, previewSchema)
-    .use(rehypeMathjax)
+    .use(rehypeMathjax, {
+      tex: {
+        packages: PREVIEW_TEX_PACKAGES,
+      },
+    })
     .use(rehypeStringify)
     .process(markdown);
 
