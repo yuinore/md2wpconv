@@ -23,6 +23,7 @@
     "showPreview": "プレビューを表示",
     "showMathOnly": "数式のみを表示",
     "previewFrameTitle": "Markdown プレビュー",
+    "mathFrameTitle": "数式のみ",
     "inlineDollarMath": "インライン数式 $...$ を残す",
     "tableBlackborder": "table に blackborder クラスを付与する"
   },

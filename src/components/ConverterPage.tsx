@@ -13,6 +13,7 @@ import { HowToUseButton } from './HowToUseButton';
 import { HtmlOutputView } from './HtmlOutputView';
 import { LanguageSelector } from './LanguageSelector';
 import { MarkdownPreviewView } from './MarkdownPreviewView';
+import { MathOnlyView } from './MathOnlyView';
 import { OutputViewToggle, type OutputView } from './OutputViewToggle';
 import { INITIAL_CSS } from '../constants/initialCss';
 import { SAMPLE_MARKDOWN } from '../constants/sampleMarkdown';
@@ -239,6 +240,12 @@ export function ConverterPage() {
               markdown={markdown}
               inlineDollarMath={inlineDollarMath}
               title={t('editor.previewFrameTitle')}
+            />
+          ) : outputView === 'math' ? (
+            <MathOnlyView
+              markdown={markdown}
+              inlineDollarMath={inlineDollarMath}
+              title={t('editor.mathFrameTitle')}
             />
           ) : (
             <HtmlOutputView html={wordpressHtml} />

@@ -23,6 +23,7 @@
     "showPreview": "Show preview",
     "showMathOnly": "Show math only",
     "previewFrameTitle": "Markdown preview",
+    "mathFrameTitle": "Math only",
     "inlineDollarMath": "Keep inline math $...$",
     "tableBlackborder": "Add blackborder class to tables"
   },

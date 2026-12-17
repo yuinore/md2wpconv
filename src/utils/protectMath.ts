@@ -221,6 +221,62 @@ function restoreMath(
   return restored;
 }
 
+export type MarkdownMathToken =
+  | { kind: 'text'; value: string }
+  | { kind: 'fence'; value: string }
+  | { kind: 'math'; value: string };
+
+/**
+ * Split markdown into text, fence, and math tokens.
+ * Code fences are kept intact. Inline `$...$` is math only when
+ * `options.inlineDollar` is true.
+ */
+export function scanMarkdownMath(
+  markdown: string,
+  options?: ProtectMathOptions,
+): MarkdownMathToken[] {
+  const inlineDollar = options?.inlineDollar === true;
+  const tokens: MarkdownMathToken[] = [];
+  let i = 0;
+  let textStart = 0;
+
+  const pushText = (end: number) => {
+    if (end > textStart) {
+      tokens.push({ kind: 'text', value: markdown.slice(textStart, end) });
+    }
+  };
+
+  while (i < markdown.length) {
+    const fence = matchFenceOpen(markdown, i);
+    if (fence) {
+      pushText(i);
+      const fenceEnd = findFenceClose(
+        markdown,
+        fence.contentStart,
+        fence.marker,
+      );
+      tokens.push({ kind: 'fence', value: markdown.slice(i, fenceEnd) });
+      i = fenceEnd;
+      textStart = i;
+      continue;
+    }
+
+    const math = matchMathAt(markdown, i, inlineDollar);
+    if (math) {
+      pushText(i);
+      tokens.push({ kind: 'math', value: math.content });
+      i = math.end;
+      textStart = i;
+      continue;
+    }
+
+    i += 1;
+  }
+
+  pushText(markdown.length);
+  return tokens;
+}
+
 /**
  * Replace MathJax regions with placeholders so markdown-it will not escape them.
  * Code fences are left untouched (math inside fences is not protected as math).
@@ -230,31 +286,17 @@ export function protectMath(
   markdown: string,
   options?: ProtectMathOptions,
 ): ProtectedMath {
-  const inlineDollar = options?.inlineDollar === true;
   const nonce = createUniqueNonce(markdown);
   const segments: string[] = [];
   let text = '';
-  let i = 0;
 
-  while (i < markdown.length) {
-    const fence = matchFenceOpen(markdown, i);
-    if (fence) {
-      const fenceEnd = findFenceClose(markdown, fence.contentStart, fence.marker);
-      text += markdown.slice(i, fenceEnd);
-      i = fenceEnd;
-      continue;
-    }
-
-    const math = matchMathAt(markdown, i, inlineDollar);
-    if (math) {
+  for (const token of scanMarkdownMath(markdown, options)) {
+    if (token.kind === 'math') {
       text += makePlaceholder(nonce, segments.length);
-      segments.push(math.content);
-      i = math.end;
+      segments.push(token.value);
       continue;
     }
-
-    text += markdown[i];
-    i += 1;
+    text += token.value;
   }
 
   return {
