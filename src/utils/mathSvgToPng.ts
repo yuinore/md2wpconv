@@ -1,8 +1,11 @@
+import { setPngBlobDpi } from './pngDpi';
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const XLINK_NS = 'http://www.w3.org/1999/xlink';
 const PNG_COLOR = '#000000';
 const PNG_PADDING = 2;
 const PNG_SCALE = 5;
+const PNG_DPI = 350;
 
 const ALLOWED_SVG_TAGS = new Set([
   'svg',
@@ -130,7 +133,8 @@ export async function svgElementToPngBlob(svg: SVGSVGElement): Promise<Blob> {
     }
     context.clearRect(0, 0, canvas.width, canvas.height);
     context.drawImage(image, padding, padding, width, height);
-    return await canvasToPngBlob(canvas);
+    const pngBlob = await canvasToPngBlob(canvas);
+    return await setPngBlobDpi(pngBlob, PNG_DPI);
   } finally {
     URL.revokeObjectURL(url);
   }
