@@ -1,4 +1,4 @@
-const MAX_FILENAME_LENGTH = 50;
+const MAX_SLUG_LENGTH = 50;
 
 /**
  * Build a PNG filename from a 1-based formula index and the formula text.
@@ -6,12 +6,10 @@ const MAX_FILENAME_LENGTH = 50;
  */
 export function buildMathPngFilename(index: number, formula: string): string {
   const prefix = index < 100 ? String(index).padStart(2, '0') : String(index);
-  const slug = slugifyFormula(formula);
-  const filename = `${prefix}_${slug}.png`;
-  if (filename.length <= MAX_FILENAME_LENGTH) {
-    return filename;
-  }
-  return filename.slice(0, MAX_FILENAME_LENGTH).replace(/-+$/g, '');
+  const slug = slugifyFormula(formula)
+    .slice(0, MAX_SLUG_LENGTH)
+    .replace(/-+$/g, '');
+  return `${prefix}_${slug}.png`;
 }
 
 function slugifyFormula(formula: string): string {
